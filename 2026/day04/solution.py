@@ -13,7 +13,7 @@ def make_instructions(barcode: str):
                 instructions[position] = color
         else:
             instr = "".join(color if color != "?" else "b" for color in instructions)
-            print(barcode, instr)
+            # print(barcode, instr)
             return instr
 
 
@@ -27,8 +27,12 @@ def main():
 
     barcodes = file_path.read_text().splitlines()
 
-    instructions = [make_instructions(x) for x in barcodes]
-    print(count_instructions(instructions))
+    if file_name[:-4] in ("input", "example"):
+        instructions = [make_instructions(x) for x in barcodes]
+        print(count_instructions(instructions))
+
+    if file_name[:-4] in ("input", "example2"):
+        print(len(make_instructions("".join(barcodes))))
 
 
 if __name__ == "__main__":
